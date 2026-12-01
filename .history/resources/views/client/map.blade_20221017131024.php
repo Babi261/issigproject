@@ -1,0 +1,12 @@
+@extends('layouts.client')
+
+@section('content')
+    <input type="hidden" id="lat" value="{{$latitude}}">
+    <input type="hidden" id="long" value="{{$longitude}}">
+    <input type="hidden" id="contact" value="{{$contact}}">
+    <input type="hidden" id="lieux" value="{{$lieux}}">
+    <div class="container">
+        <h4>Liste des agences Paositra à Madagascar</h4>
+        <div id="map"></div>
+    </div>
+@endsection

@@ -1,0 +1,53 @@
+@extends('layouts.client')
+
+
+@section('content')
+<div class="pt-4"></div>
+    <div class="row pt-4">
+        <div class="d-flex justify-content-center">
+                <div class="col-sm-6">
+                    <div class=" border rounded  mb-2">
+                        <h4 style="text-align: center;">Agence de départ</h4>
+                    </div>
+                    <div class="pt-2">
+                        <h5 style="text-align: center;">Ivandry - Antananarivo</h5>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class=" border rounded  mb-2 mx-2">
+                        <h4 style="text-align: center;">Agence de déstination</h4>
+                    </div>
+                    <div class="pt-2">
+                        <h5 style="text-align: center;">Mahabibo - Mahajanga</h5>
+                    </div>
+                </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="row">
+        <div class="col-sm-4">
+            <div class=" border rounded">
+                <h4 style="text-align: center;">Date de dépôt</h4>
+            </div>
+            <div class=" border rounded">
+                <h5 style="text-align: center;">Date de dépôt</h5>
+            </div>
+            
+            <h5>Lundi 20 octobre</h5>
+        </div>
+        
+        <div class="col-sm-4">
+            <div class=" border rounded">
+                <h4 style="text-align: center;">Date de départ</h4>
+            </div>
+        </div>
+
+        <div class="col-sm-4">
+            <div class=" border rounded">
+                <h4 style="text-align: center;">Date de livraison</h4>
+            </div>
+        </div>
+    </div>
+@endsection

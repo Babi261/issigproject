@@ -1,0 +1,61 @@
+@extends('layouts.client')
+
+
+@section('content')
+<div class="pt-4"></div>
+    <div class="row pt-4 mb-4 border rounded" style="background-color: whitesmoke;">
+        <div class="d-flex justify-content-center">
+                <div class="col-sm-6">
+                    <div class=" mb-2" style="background-color: #184d7a; border-radius: 6px;">
+                        <h4 class="p-2" style="text-align: center;">Agence de départ</h4>
+                    </div>
+                    <div class="pt-2" style="background-color: white; border-radius: 6px;">
+                        <h5 style="text-align: center;">Ivandry - Antananarivo</h5>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="mb-2">
+                        <h4 class="p-2" style="text-align: center; ">Agence de déstination</h4>
+                    </div>
+                    <div class="pt-2 mx-2" style="background-color: white; border-radius: 6px;">
+                        <h5 style="text-align: center; ">Mahabibo - Mahajanga</h5>
+                    </div>
+                </div>
+        </div>
+    </div>
+    
+
+    <div class="row">
+        <div class="col-sm-4">
+            <div class=" border rounded">
+                <h4 style="text-align: center;">Date de dépôt</h4>
+            </div>
+            <div class="pt-4">
+                <h5 style="text-align: center;">Lundi 20 octobre</h5>
+            </div>
+        </div>
+        
+        <div class="col-sm-4">
+            <div class=" border rounded">
+                <h4 style="text-align: center;">Date de départ</h4>
+            </div>
+            <div class="pt-4">
+                <h5 style="text-align: center;">Lundi 20 septembre</h5>
+            </div>
+        </div>
+
+        <div class="col-sm-4">
+            <div class=" border rounded">
+                <h4 style="text-align: center;">Date de livraison</h4>
+            </div>
+            <div class="pt-4">
+                <h5 style="text-align: center;">Lundi 20 novembre</h5>
+            </div>
+        </div>
+    </div>
+    <div class="row pt-4 d-flex justify-content-center">
+        <div class="col-sm-6 d-flex justify-content-center">
+            <button class="btn btn-success">VOIR PLUS D'INFO</button>
+        </div>
+    </div>
+@endsection

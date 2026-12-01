@@ -1,0 +1,41 @@
+@extends('layouts.resp')
+
+@section('content')
+<h1>Voir plan d'acheminement</h1>
+@foreach ($acheminements as $acheminement)
+        <div>
+            <div class="row">
+                <div class="col-sm-4"> <h3>Date de dépot :</h3>  <label for="">{{$datedep}}</label></div>
+                <div class="col-sm-4">
+                   <h3>Agence de dépot :</h3>    <label for="">{{$acheminement->trajet->agencedepot->lieu}} ({{$acheminement->trajet->agencedepot->dirpm}})</label>
+                </div>
+                <div class="col-sm-4">
+                    <h3>Agence de déstination :</h3>    <label for="">{{$acheminement->trajet->agencedestination->lieu}} ({{$acheminement->trajet->agencedepot->dirpm}})</label>
+                </div>
+            </div>
+        </div>
+
+    type courrier : <h3>{{$acheminement->type_courrier}}</h3>
+   
+    date de départ : <h3>{{$datedepart}}</h3>
+    date de livraison :<h3>{{$datelivs}}</h3>
+   
+    agenced de déstination :  <h3>{{$acheminement->trajet->agencedestination->lieu}} ({{$acheminement->trajet->agencedestination->dirpm}})</h3>
+    transit : 
+     <h3>
+        @if ($acheminement->type_courrier == "colis")
+        CTPR -  {{$acheminement->transit->lieutransit1}}
+        @else
+        {{-- CTPR -  {{$acheminement->transit->lieutransit1}} --}}
+        @endif
+    </h3>  
+       
+    @endforeach
+
+    parcours : 
+    @foreach ($parcours as $parcour)
+        <h5>{{$parcour->trajet}}</h5>
+    @endforeach
+
+    
+@endsection

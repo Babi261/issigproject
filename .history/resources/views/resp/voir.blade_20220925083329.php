@@ -1,0 +1,44 @@
+@extends('layouts.resp')
+
+@section('content')
+<form action="{{route('affichage.plan')}}" method="post">
+    @csrf
+<div class="row pt-4">
+    <div class="col-sm-4 pt-3"><label class="form-label">Type courrier : </label>
+        <select class="form-select" id="floatingSelect" name="typecourrier" aria-label="Floating label select example">
+            <option value="lettreRapida">Lettre Rapida</option>
+            <option value="colis">Colis</option>
+            <option value="lettreOrdinaire">Lettre Ordinaire</option>
+            <option value="lettreRecommande">Lettre Recommandé</option>
+            <option value="autreObjet">Autre Objet</option>
+            <option value="sps">SPS</option>
+          </select>
+    </div>
+    <div class="col-sm-4 pt-3"><label class="form-label">Agence de dépot : </label>
+        <select class="form-select" id="floatingSelect" name="agencedep" aria-label="Floating label select example">
+            @foreach ($agences as $agence)
+            <option value="{{$agence->lieu}}">{{$agence->lieu}} - {{$agence->dirpm}}</option>
+            @endforeach
+          </select>
+    </div>
+    <div class="col-sm-4 pt-3"><label class="form-label">Agence de déstination : </label>
+        <select class="form-select" id="floatingSelect" name="agencedes" aria-label="Floating label select example">
+            @foreach ($agences as $agence)
+            <option value="{{$agence->lieu}}">{{$agence->lieu}} - {{$agence->dirpm}}</option>
+            @endforeach
+          </select>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-4 pt-3"><label class="form-label">Date de dépot : </label>
+        <input type="date" class="form-control" name="datedep">
+    </div>
+    <div class="col-sm-4"></div>
+    <div class="col-sm-4 pt-3">
+        <button class="btn mt-4" type="submit" style="background-color: #004387; float: right; color: whitesmoke;">Afficher</button>
+    </div>
+    </form>
+</div>
+
+@endsection

@@ -1,0 +1,23 @@
+@extends('layouts.resp')
+
+@section('content')
+
+    @foreach ($acheminements as $acheminement)
+    type courrier : <h3>{{$acheminement->type_courrier}}</h3>
+    date de dépot : <h3>{{date('d-m-Y', strtotime($acheminement->date_de_depot))}}</h3>
+    agence de dépot :  <h3>{{$acheminement->trajet->agencedepot->lieu}} ({{$acheminement->trajet->agencedepot->dirpm}})</h3>
+    agenced de déstination :  <h3>{{$acheminement->trajet->agencedestination->lieu}} ({{$acheminement->trajet->agencedestination->dirpm}})</h3>
+    transit : 
+     <h3>
+        @if ($acheminement->typecourrier == "colis")
+        test -  {{$acheminement->transit->lieutransit1}}</h3>
+        @endif
+        
+       
+    @endforeach
+
+    parcours : 
+    @foreach ($parcours as $parcour)
+        <h5>{{$parcour->trajet}}</h5>
+    @endforeach
+@endsection

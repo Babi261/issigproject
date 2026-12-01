@@ -1,0 +1,23 @@
+@extends('layouts.resp')
+
+@section('content')
+    @foreach ($acheminements as $acheminement)
+    dépot :  <h1>{{$acheminement->trajet->agencedep->lieu}} - {{$acheminement->trajet->agencedep->dirpm}}</h1>
+    déstination :  <h1>{{$acheminement->trajet->agencedes->lieu}} - {{$acheminement->trajet->agencedes->dirpm}}</h1>
+    transit :  <h1>CTPR - {{$acheminement->transit->lieutransit1}}</h1>
+    parcour : <h1>{{ $ach['trajet'] }}</h1> 
+
+
+
+
+
+        {{-- <h1>{{$acheminement->}}</h1>
+        <h1>{{$acheminement->}}</h1>
+        <h1>{{$acheminement->}}</h1>
+        <h1>{{$acheminement->}}</h1>
+        <h1>{{$acheminement->}}</h1>
+        <h1>{{$acheminement->}}</h1>
+        <h1>{{$acheminement->}}</h1>
+        <h1>{{$acheminement->}}</h1> --}}
+    @endforeach
+@endsection

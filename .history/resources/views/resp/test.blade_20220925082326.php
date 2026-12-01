@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>test</title>
+</head>
+<body>
+    <div>
+        @foreach ($parcours as $parc)
+        @php
+            $trajets = json_decode($parc->trajet);
+        @endphp
+            @foreach ($trajets as $trajet)
+            <h4>{{$trajet[0]}}</h4>    
+            @endforeach
+
+        @endforeach
+    </div>
+</body>
+</html>

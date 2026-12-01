@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Agence;
+use App\Models\Trajet;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class MenuController extends Controller
+{
+    //
+
+    public function agence () {
+        $agences = Agence::all();
+        return view('resp.crud.listagence')->with('agences', $agences);
+    }
+
+    public function editAgence (Request $request) {
+
+        $moyen = explode(',',$request->moyen[count(($request->moyen))-1]);
+        $agence = Agence::find($request->id);
+        $agence->lieu = $request->lieu;
+        $agence->dirpm = $request->dirpm;
+        $agence->moyen = json_encode($moyen);
+        $agence->codepostal = $request->codepostal;
+        $agence->contact = $request->contact;
+        $agence->email = $request->email;
+        $agence->frequence = $request->freq;
+        $agence->description = $request->description;
+        $agence->update();
+
+        return redirect('/listagence')->with('status', 'Modification agence : '. $agence->lieu .' réussie avec succès');
+    }
+
+    public function temptrajet () {
+        $temptrajets = Trajet::all();
+        $agences = Agence::all();
+        return view('resp.crud.temptrajet')->with('temptrajets',  $temptrajets)->with('agences', $agences);
+    }
+
+    public function editTrajet (Request $request) {
+        $trajet = Trajet::find($request->id);
+        $trajet->distance = $request->distance;
+        $trajet->temptrajet = $request->temptrajet;
+    }
+}

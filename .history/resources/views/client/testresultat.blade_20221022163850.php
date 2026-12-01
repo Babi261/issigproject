@@ -1,0 +1,142 @@
+@extends('layouts.client')
+
+
+@section('content')
+    <div class="pt-4 mb-3">
+        <h2 style="text-align: center; font-family: Roboto;"><b>PLAN D'ACHEMINEMENT</b></h2>
+    </div>
+    
+    <div class="row pt-4 mb-4 border rounded" style="background-color: whitesmoke;">
+        <div class="d-flex justify-content-center">
+                <div class="col-sm-6">
+                    <div class=" mb-2" style="background-color: #184d7a; border-radius: 6px;">
+                        <h4 class="p-2" style="text-align: center; color: white;">Agence de départ</h4>
+                    </div>
+                    <div class="pt-2" style="border-radius: 6px;">
+                        <h5 style="text-align: center;">Ivandry - Antananarivo</h5>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="mb-2 mx-2" style="background-color: #184d7a; border-radius: 6px;">
+                        <h4 class="p-2" style="text-align: center; color: white; ">Agence de déstination</h4>
+                    </div>
+                    <div class="pt-2 mx-2 p-3" style=" border-radius: 6px;">
+                        <h5 style="text-align: center; ">Mahabibo - Mahajanga</h5>
+                    </div>
+                </div>
+        </div>
+    </div>
+    <hr>
+    <div class="row border rounded p-4" style="background-color: whitesmoke;">
+        <div class="col-sm-4" style="border-right: solid; border-color: grey;">
+            <div style="background-color: whitesmoke;">
+                <h4 style="text-align: center;">Date de dépôt</h4>
+            </div>
+            <div class="pt-4">
+                <h5 style="text-align: center;">Lundi 08 octobre</h5>
+            </div>
+        </div>
+        
+        <div class="col-sm-4" style="border-right: solid; border-color: grey;">
+            <div style="background-color: whitesmoke;">
+                <h4 style="text-align: center;">Date de départ</h4>
+                
+            </div>
+            <div class="pt-4">
+                <h5 style="text-align: center;">Vendredi 20 septembre</h5>
+            </div>
+        </div>
+
+        <div class="col-sm-4">
+            <div style="background-color: whitesmoke;">
+                <h4 style="text-align: center; ;">Date de livraison</h4>
+                
+            </div>
+            <div class="pt-4">
+                <h5 style="text-align: center;">Mecredi 17 novembre</h5>
+            </div>
+        </div>
+    </div>
+    <div class="row pt-4 d-flex justify-content-center p-4">
+        <div class="col-sm-6 d-flex justify-content-center">
+            <button class="btn btn-success mx-2">VOIR PLUS</button>
+        </div>
+    </div>
+
+
+
+
+    {{-- more --}}
+    <div class="row pt-4 border rounded p-4" style="background-color: whitesmoke;" id="more">
+        <div class="col-sm-3" style="border-right: solid; border-color: grey;">
+            <div style="background-color: whitesmoke;">
+                <h4 class="mx-4" style="text-align: left;">Transits</h4>
+            </div>
+            <div class="pt-2">
+                <h5 class="mx-4">Lundi 08 octobre</h5>
+                <h5 class="mx-4">Lundi 08 octobre</h5>
+                <h5 class="mx-4">Lundi 08 octobre</h5>
+                <h5 class="mx-4">Lundi 08 octobre</h5>
+            </div>
+        </div>
+        
+        <div class="col-sm-6" style="border-right: solid; border-color: grey;">
+            <div style="background-color: whitesmoke;">
+                <h4 class="mx-4" style="text-align: center">Moyen de transport</h4>
+                
+            </div>
+            <div class="pt-2">
+                <h5 class="mx-4" style="text-align: center">Antananarivo --- Mahabibo : Maritime (Paositra)</h5>
+            </div>
+        </div>
+
+        <div class="col-sm-3">
+            <div style="background-color: whitesmoke;">
+                <h4 class="mx-4" style="text-align: right;">Parcours</h4>
+                
+            </div>
+            <div class="pt-2">
+                <h5 class="mx-4" style="text-align: right;">liste</h5>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="row pt-4 border rounded" style="background-color: whitesmoke;">
+        <div class="d-flex justify-content-center">
+                <div class="col-sm-4">
+                    <div class=" mb-2" style="background-color: #184d7a; border-radius: 6px;">
+                        <h4 class="p-2" style="text-align: center; color: white;">Fréquence (Dépôt)</h4>
+                    </div>
+                    <div class="pt-2" style="border-radius: 6px;">
+                        <h5 style="text-align: center;">Départ : Tsaralalàna</h5>
+                        <h5 style="text-align: center; "><b>Jeudi</b></h5>
+
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="mb-2 mx-2" style="background-color: #184d7a; border-radius: 6px;">
+                        <h4 class="p-2" style="text-align: center; color: white; ">Distance</h4>
+                    </div>
+                    <div class="pt-2 mx-2 p-3" style=" border-radius: 6px;">
+                        <h5 style="text-align: center; ">Tsaralalàna - Mahabibo</h5>
+                        <h5 style="text-align: center; "><b>354 km</b></h5>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="mb-2 mx-2" style="background-color: #184d7a; border-radius: 6px;">
+                        <h4 class="p-2" style="text-align: center; color: white; ">Durée de voyage</h4>
+                    </div>
+                    <div class="pt-2 mx-2 p-3" style=" border-radius: 6px;">
+                        <h5 style="text-align: center; ">Tsaralalàna - Mahabibo</h5>
+                        <h5 style="text-align: center; "><b>3 jours</b></h5>
+                    </div>
+                </div>
+        </div>
+    </div>
+    <hr>
+    <div class="row pt-4" style="border-radius: 7px;">
+        <h4 style="text-align: center;">Carte avec itinéraire du trajet : Tsaralalàna - Mahabibo </h4>
+        <div class="col-sm-6 m-1" id="map"></div>
+    </div>
+    {{-- more --}}
+@endsection

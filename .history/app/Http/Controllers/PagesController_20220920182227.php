@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use DateTime;
+use Carbon\Carbon;
+use App\Models\Envoi;
+use App\Models\Agence;
+use App\Models\Client;
+use App\Models\Transit;
+use App\Models\Courrier;
+use App\Models\Historique;
+use App\Models\Parcour;
+use App\Models\Trajet;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class PagesController extends Controller
+{
+    
+    public function acheminement () {
+        return view('resp.ajout.acheminement');
+    }
+
+    public function agence () {
+        return view('resp.ajout.agence');
+    }
+
+    public function trajet () {
+        $agences = Agence::all();
+        return view('resp.ajout.trajet')->with('agences', $agences);
+    }
+
+    public function transit () {
+        $agences = Agence::all();
+        return view('resp.ajout.transit')->with('agences', $agences);
+    }
+    public function parcours () {
+        $agences = Agence::all();
+        return view('resp.ajout.parcours')->with('agences', $agences);
+    }
+    
+    public function agence_store (Request $request) {
+        $agence = new Agence;
+        $agence->lieu = $request->lieu;
+        $agence->dirpm = $request->dirpm;
+        $agence->moyen = $request->moyen;
+        $agence->codepostal = $request->codepostal;
+        $agence->contact = $request->contact;
+        $agence->email = $request->email;
+        $agence->frequence = $request->frequence;
+        $agence->save();
+        return redirect('/dashboard');
+    }
+
+    public function trajet_store (Request $request) {
+        $trajet = new Trajet;
+        $agencedep = DB::table('agences')->where('lieu', '=', $request->agencedep)->first();
+        $agencedes = DB::table('agences')->where('lieu', '=', $request->agencedes)->first();
+        $trajet->id_agencedep = $agencedep->id;
+        $trajet->id_agencedes = $agencedes->id;
+        $trajet->temptrajet = $request->temptrajet;
+        $trajet->save();
+        return redirect('/dashboard');
+    }
+
+    public function transit_store (Request $request) {
+        $transit = new Transit;
+        $agencedep = DB::table('agences')->where('lieu', '=', $request->agencedep)->first();
+        $agencedes = DB::table('agences')->where('lieu', '=', $request->agencedes)->first();
+        $transit->id_agencedep = $agencedep->id;
+        $transit->id_agencedes = $agencedes->id;
+        $transit->lieutransit1 = $request->lieutransit1;
+        $transit->save();
+        return redirect('/dashboard');
+    }
+
+    public function parcours_store (Request $request) {
+        $tab = count($request->transit);
+        for ($i=0; $i < $tab; $i++) { 
+            $parcours = new Parcour;
+            $agencedep = DB::table('agences')->where('lieu', '=', $request->agencedep)->first();
+            $agencedes = DB::table('agences')->where('lieu', '=', $request->agencedes)->first();
+            $parcours->id_agencedep = $agencedep->id;
+            $parcours->id_agencedes = $agencedes->id;
+            $parcours->trajet = $request->transit[$i];
+            $parcours->save();
+        }
+// $tab = $request->transit;
+// dd($tab[0]);
+}
+}

@@ -1,0 +1,224 @@
+@extends('layouts.client')
+
+
+@section('content')
+@foreach ($acheminements as $acheminement)
+    <div class="pt-4 mb-3">
+        <h2 style="text-align: center; font-family: Roboto;"><b>PLAN D'ACHEMINEMENT</b></h2>
+    </div>
+    
+    <div class="row pt-4 mb-4 border rounded" style="background-color: whitesmoke;">
+        <div class="d-flex justify-content-center">
+                <div class="col-sm-6">
+                    <div class=" mb-2" style="background-color: #184d7a; border-radius: 6px;">
+                        <h4 class="p-2" style="text-align: center; color: white;">Agence de dépôt</h4>
+                    </div>
+                    <div class="pt-2" style="border-radius: 6px;">
+                        <h5 style="text-align: center;">{{$acheminement->trajet->agencedepot->lieu}} - {{$acheminement->trajet->agencedepot->dirpm}}</h5>
+                        <h5 style="text-align: center;">Tél : {{$acheminement->trajet->agencedepot->contact}} </h5>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="mb-2 mx-2" style="background-color: #184d7a; border-radius: 6px;">
+                        <h4 class="p-2" style="text-align: center; color: white; ">Agence de déstination</h4>
+                    </div>
+                    <div class="pt-2 mx-2 p-3" style=" border-radius: 6px;">
+                        <h5 style="text-align: center;">{{$acheminement->trajet->agencedestination->lieu}} - {{$acheminement->trajet->agencedestination->dirpm}}</h5>
+                        <h5 style="text-align: center;">Tél : {{$acheminement->trajet->agencedestination->contact}} </h5>
+                    </div>
+                </div>
+        </div>
+    </div>
+    <hr>
+    <div class="row border rounded p-4" style="background-color: whitesmoke;">
+        <div class="col-sm-4" style="border-right: solid; border-color: grey;">
+            <div style="background-color: whitesmoke;">
+                <h4 style="text-align: center;">Date de dépôt</h4>
+            </div>
+            <div class="pt-4">
+                <h5 style="text-align: center;">{{$datedep}}</h5>
+            </div>
+        </div>
+        
+        <div class="col-sm-4" style="border-right: solid; border-color: grey;">
+            <div style="background-color: whitesmoke;">
+                <h4 style="text-align: center;">Date de départ</h4>
+                
+            </div>
+            <div class="pt-4">
+                <h5 style="text-align: center;">{{$datedepart}}</h5>
+            </div>
+        </div>
+
+        <div class="col-sm-4">
+            <div style="background-color: whitesmoke;">
+                <h4 style="text-align: center; ;">Date de livraison</h4>
+                
+            </div>
+            <div class="pt-4">
+                <h5 style="text-align: center;">{{$datelivs}}</h5>
+            </div>
+        </div>
+    </div>
+    <div class="row pt-4 d-flex justify-content-center p-4">
+        <div class="col-sm-6 d-flex justify-content-center">
+            <button class="btn btn-success mx-2" onclick="test()" id="voirplus">VOIR PLUS</button>
+        </div>
+    </div>
+
+
+
+
+    {{-- more --}}
+    <style>
+        #more {
+            display: none;
+        }
+    </style>
+    <div id="more">
+    <div class="row pt-4 border rounded p-4" style="background-color: whitesmoke;">
+        <div class="col-sm-3" style="border-right: solid; border-color: grey;">
+            <div style="background-color: whitesmoke;">
+                <h4 class="mx-4" style="text-align: left;">Transits</h4>
+            </div>
+            <div class="pt-2">
+                @if ($typecourrier == "colis" || $typecourrier == "lettreRapida" || $typecourrier == "autreObjet" || $typecourrier == "colis")
+                <h5 class="mx-4">CTPR</h5>
+                @endif
+
+                @if ($typecourrier == "lettreOrdinaire" || $typecourrier == "lettreRecommande" || $typecourrier == "sps")
+                <h5 class="mx-4">CENTRI</h5>
+                @endif
+                     <h5 class="mx-4">{{$acheminement->transit->lieutransit1}}</h5>
+
+                 @if ($acheminement->transit->lieutransit2 > 0 || $acheminement->transit->lieutransit3 > 0 || $acheminement->transit->lieutransit4 > 0)
+                     <h5 class="mx-4">{{$acheminement->transit->lieutransit2}}</h5>
+                     <h5 class="mx-4">{{$acheminement->transit->lieutransit3}}</h5>
+                 </div>
+                     <h5 class="mx-4">{{$acheminement->transit->lieutransit4}}</h5>  
+                 @endif
+            </div>
+        </div>
+        
+        <div class="col-sm-6" style="border-right: solid; border-color: grey;">
+            <div style="background-color: whitesmoke;">
+                <h4 class="mx-4" style="text-align: center">Moyen de transport</h4>
+                
+            </div>
+            <div class="pt-2">
+                
+                @if ($acheminement->transit->lieutransit1 == 0)
+                <h5><i class="bi bi-forward-fill"></i> {{$acheminement->transit->moyendep}}</h5>
+                @endif
+                @if ($acheminement->transit->lieutransit1 > 0)
+                <div class="d-grid">
+                    <h5>{{$acheminement->trajet->agencedepot->lieu}} <i class="bi bi-arrow-right"></i> {{$acheminement->transit->lieutransit1}}</h5>
+                    <h5><i class="bi bi-forward-fill"></i> {{$acheminement->transit->moyendep}}</h5>
+                </div>
+
+                @if ($acheminement->transit->lieutransit2 == 0)
+                <div class="d-grid pt-3">
+                    <h5>{{$acheminement->transit->lieutransit1}} <i class="bi bi-arrow-right"></i> {{$acheminement->trajet->agencedestination->lieu}}</h5>
+                    <h5 for=""><i class="bi bi-forward-fill"></i> {{$acheminement->transit->moyen1}}</h5>
+                </div>
+                @endif
+
+                @endif
+
+                @if ($acheminement->transit->lieutransit1 > 0 && $acheminement->transit->lieutransit2 > 0)
+                <div class="d-grid pt-3">
+                    <h5>{{$acheminement->transit->lieutransit1}} <i class="bi bi-arrow-right"></i> {{$acheminement->transit->lieutransit2}}</h5>
+                    <h5 for=""><i class="bi bi-forward-fill"></i> {{$acheminement->transit->moyen1}}</h5>
+                </div>
+
+                @if ($acheminement->transit->lieutransit3 == 0)
+                <div class="d-grid pt-3">
+                    <h5>{{$acheminement->transit->lieutransit2}} <i class="bi bi-arrow-right"></i> {{$acheminement->trajet->agencedestination->lieu}}</h5>
+                    <h5 for=""><i class="bi bi-forward-fill"></i> {{$acheminement->transit->moyen2}}</h5>
+                </div>
+                @endif
+
+                @endif
+                @if ($acheminement->transit->lieutransit1 > 0 && $acheminement->transit->lieutransit2 > 0 && $acheminement->transit->lieutransit3 > 0)
+                <div class="d-grid pt-3">
+                    <h5>{{$acheminement->transit->lieutransit2}} <i class="bi bi-arrow-right"></i> {{$acheminement->transit->lieutransit3}}</h5>
+                    <h5 for=""><i class="bi bi-forward-fill"></i> {{$acheminement->transit->moyen2}}</h5>
+                </div>
+
+
+                @if ($acheminement->transit->lieutransit4 == 0)
+                <div class="d-grid pt-3">
+                    <h5>{{$acheminement->transit->lieutransit3}} <i class="bi bi-arrow-right"></i> {{$acheminement->trajet->agencedestination->lieu}}</h5>
+                    <h5 for=""><i class="bi bi-forward-fill"></i> {{$acheminement->transit->moyen3}}</h5>
+                </div>
+                @endif
+
+                @endif
+
+                @if ( $acheminement->transit->lieutransit1 > 0 && $acheminement->transit->lieutransit2 > 0 && $acheminement->transit->lieutransit3 > 0 && $acheminement->transit->lieutransit4 > 0)
+                <div class="d-grid pt-3">
+                    <h5>{{$acheminement->transit->lieutransit3}}<i class="bi bi-arrow-right"></i> {{$acheminement->transit->lieutransit4}}</h5>
+                    <h5 for=""><i class="bi bi-forward-fill"></i> {{$acheminement->transit->moyen3}}</h5>
+                </div>
+                
+                <div class="d-grid pt-3">
+                    <h5>{{$acheminement->transit->lieutransit4}}<i class="bi bi-arrow-right"></i> {{$acheminement->trajet->agencedestination->lieu}}</h5>
+                    <h5 for=""><i class="bi bi-forward-fill"></i>{{$acheminement->transit->moyen4}}</h5>
+                </div>
+                @endif
+            </div>
+        </div>
+
+        <div class="col-sm-3">
+            <div style="background-color: whitesmoke;">
+                <h4 class="mx-4" style="text-align: right;">Parcours</h4>
+                
+            </div>
+            <div class="pt-2">
+                <h5 class="mx-4" style="text-align: right;">liste</h5>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="row pt-4 border rounded" style="background-color: whitesmoke;">
+        <div class="d-flex justify-content-center">
+                <div class="col-sm-4">
+                    <div class=" mb-2" style="background-color: #184d7a; border-radius: 6px;">
+                        <h4 class="p-2" style="text-align: center; color: white;">Fréquence (dépôt)</h4>
+                    </div>
+                    <div class="pt-2" style="border-radius: 6px;">
+                        <h5 style="text-align: center;">Départ : Tsaralalàna</h5>
+                        <h5 style="text-align: center; "><b>Jeudi</b></h5>
+
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="mb-2 mx-2" style="background-color: #184d7a; border-radius: 6px;">
+                        <h4 class="p-2" style="text-align: center; color: white; ">Distance</h4>
+                    </div>
+                    <div class="pt-2 mx-2 p-3" style=" border-radius: 6px;">
+                        <h5 style="text-align: center; ">Tsaralalàna - Mahabibo</h5>
+                        <h5 style="text-align: center; "><b>354 km</b></h5>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="mb-2 mx-2" style="background-color: #184d7a; border-radius: 6px;">
+                        <h4 class="p-2" style="text-align: center; color: white; ">Durée de voyage</h4>
+                    </div>
+                    <div class="pt-2 mx-2 p-3" style=" border-radius: 6px;">
+                        <h5 style="text-align: center; ">Tsaralalàna - Mahabibo</h5>
+                        <h5 style="text-align: center; "><b>3 jours</b></h5>
+                    </div>
+                </div>
+        </div>
+    </div>
+    <hr>
+    <div class="row pt-2" style="border-radius: 7px;">
+        <h4>Carte avec itinéraire du trajet : Tsaralalàna - Mahabibo </h4>
+        <div class="col-sm-6 m-2 pt-2" id="map"></div>
+    </div>
+    </div>
+    {{-- more --}}
+
+    @endforeach
+@endsection

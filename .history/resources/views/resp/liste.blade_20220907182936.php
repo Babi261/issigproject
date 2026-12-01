@@ -1,0 +1,54 @@
+@extends('layouts.resp')
+
+@section('content')
+<link rel="stylesheet" href="stylelisteatt.css">
+<div class="container-fluid pt-5">
+  <div class="table-responsive">
+    <table class="table table-bordered">
+      <thead class="thead-dark">
+        <tr>
+          <th scope="col">Réference</th>
+          <th scope="col">Type</th>
+          <th scope="col">Expéditeur</th>
+          <th scope="col">Destinataire</th>
+          <th scope="col">Agence de dépot</th>
+          <th scope="col">Agence de déstination</th>
+          <th scope="col">Agence de transit</th>
+          <th scope="col">StatuS</th>
+          <th scope="col">Date de dépot</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+          @foreach ($envois as $envoi)
+        <tr>
+          <th scope="row">{{$envoi->reference}}</th>
+          <td>{{$envoi->courrier->type}}</td>
+          <td>{{$envoi->clientexp->nom}}</td>
+          <td>{{$envoi->clientdes->nom}}</td>
+          <td>{{$envoi->agencedep->lieu}}</td>
+          <td>{{$envoi->agencedes->lieu}}</td>
+          <td>{{$envoi->transit->tlieu}}</td>
+          <td>
+            @if ($envoi->status ==0)
+               <span style="background-color: orangered;"> en attente</span>
+            @else
+              <span style="background-color: green;"> Validé</span>
+            @endif
+          </td>
+          <td>{{date('d-m', strtotime($envoi->created_at))}}</td>
+          <td>
+          <a href="{{route('validate', $envoi->id)}}" class="btn btn-primary">valider</a>
+          </td>
+        </tr>
+
+
+        @endforeach
+      </tbody>
+  </table>
+
+  </div>
+    
+</div>
+
+@endsection

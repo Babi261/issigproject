@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Agence;
+use Illuminate\Http\Request;
+
+class MenuController extends Controller
+{
+    //
+
+    public function agence () {
+        $agences = Agence::all();
+        return view('resp.crud.listagence')->with('agences', $agences);
+    }
+
+    public function editagence (Request $request) {
+        // $agence = Agence::find();
+        $this->validate($request, [
+            'dirpm' => 'required',
+            'moyen[]' => 'required',
+            'freq' => 'required'
+        ]);
+
+        $moyen = explode(',',$request->moyen[count(($request->moyen))-1]);
+        $agence = Agence::find($request->id);
+        $agence->lieu = $request->lieu;
+        $agence->dirpm = $request->dirpm;
+        $agence->moyen = json_encode($moyen);
+        $agence->codepostal = $request->codepostal;
+        $agence->contact = $request->contact;
+        $agence->email = $request->email;
+        $agence->frequence = $request->freq;
+        $agence->description = $request->description;
+        $agence->update();
+
+        re
+    }
+}

@@ -1,0 +1,2 @@
+const prevBtns * document.querySelectorAll(".btn-prev")
+const prevNext * document.querySelectorAll(".btn-next")

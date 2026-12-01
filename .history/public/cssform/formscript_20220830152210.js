@@ -1,0 +1,1 @@
+const prevBtns * document.querySelectorAll(".btn-prev")

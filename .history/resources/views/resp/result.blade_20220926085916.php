@@ -1,0 +1,58 @@
+@extends('layouts.resp')
+
+@section('content')
+
+@foreach ($acheminements as $acheminement)
+        <div class="pt-4 m-3">
+            <h3>Voir plan d'acheminement</h3>
+            <div class="row pt-4">
+                <div class="col-sm-4"> <h5>Date de dépot :</h5>  <label for="">{{$datedep}}</label></div>
+                <div class="col-sm-4">
+                   <h5>Agence de dépot :</h5>    <label for="">{{$acheminement->trajet->agencedepot->lieu}} ({{$acheminement->trajet->agencedepot->dirpm}})</label>
+                </div>
+                <div class="col-sm-4">
+                    <h5>Agence de déstination :</h5>    <label for="">{{$acheminement->trajet->agencedestination->lieu}} ({{$acheminement->trajet->agencedepot->dirpm}})</label>
+                </div>
+            </div>
+
+            <div class="row pt-4">
+                <div class="col-sm-4"> <h5>Type courrier :</h5>  <label for="">{{$acheminement->type_courrier}}</label></div>
+                <div class="col-sm-4">
+                   <h5>Transit :</h5>
+                   <label for="">
+                    @if ($acheminement->type_courrier == "colis")
+                    CTPR -  {{$acheminement->transit->lieutransit1}}
+                    @else
+                    {{-- CTPR -  {{$acheminement->transit->lieutransit1}} --}}
+                    @endif
+                   </label>
+                </div>
+                <div class="col-sm-4">
+                    <h5>Parcours :</h5>
+                    
+                        @foreach ($parcours as $parcour)
+                        <ul>
+                            <li><label for="">{{$parcour->trajet}}</label></li>
+                        </ul> 
+                        @endforeach
+                    
+                </div>
+            </div>
+            <hr>
+            <div class="row pt-2">
+                <div class="col-sm-3"> <h4>Date de départ :</h4>  <h4>{{$datedepart}}</h4></div>
+                <div class="col-sm-3"></div>
+                <div class="col-sm-3"></div> 
+                <div class="col-sm-3">
+                    <h4>Date de livraison :</h4> <h4 style="background-color: #157347; color: white;">{{$datelivs}}</h4>   
+                </div>
+
+            </div>
+        </div>
+    @endforeach
+
+
+
+
+    
+@endsection

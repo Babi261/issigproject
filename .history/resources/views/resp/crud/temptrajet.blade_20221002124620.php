@@ -1,0 +1,152 @@
+@extends('layouts.modification')
+
+@section('content')
+<link rel="stylesheet" href="css/virtual-select.min.css">
+<link rel="stylesheet" href="css/multipleform.css">
+<div class=" table-responsive pt-4">
+    @if (Session::has('status'))
+      <div class="alert alert-success">
+        {{Session::get('status')}}
+      </div>
+    @endif
+    <table class="table table-bordered">
+        <thead class="">
+          <tr>
+            <th scope="col">Agence de départ</th>
+            <th scope="col">Agence de déstination</th>
+            <th scope="col">Distance</th>
+            <th scope="col">Temps de trajet</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+            @foreach ($temptrajets as $tmptrajet)
+          <tr>
+            <td>{{$tmptrajet->agencedepot->lieu}}</td>
+            <td>{{$tmptrajet->agencedestination->lieu}}</td>
+            <td>{{$tmptrajet->distance}} km</td>
+            <td>{{$tmptrajet->temptrajet}}j</td>
+            <td>
+              <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#editId-{{$tmptrajet->id}}">Modifier</button>
+            </td>
+            
+          </tr>
+          @endforeach
+        </tbody>
+    </table>
+</div>
+
+ <!-- edit modal -->
+ @foreach ($temptrajets as $tmptrajet)
+
+
+ <div class="modal fade" id="editId-{{$tmptrajet->id}}">
+  <div class="modal-dialog" style="max-width: 80% !important;">
+      <div class="modal-content">
+          <div class="modal-header" aria-labelledby="modal title">
+              <h5>Modifier trajet : {{$tmptrajet->agencedepot->lieu}} - {{$tmptrajet->agencedestination->lieu}}</h5>
+              <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" aria-describedby="content">
+        <div class="container mt-4">
+
+
+          <form action="{{route('edit.agence')}}" method="post">
+              @csrf
+            <div class="row pt-4">
+              
+              <div class="col-sm-4"><label class="form-label">Lieu : </label>
+                <input type="text" class="form-control" name="lieu" value=""></div>
+        
+        
+              <div class="col-sm-3">
+                <input type="hidden" name="id" value="">
+                <label class="form-label">Dirpm : </label>
+                <select class="form-select" id="floatingSelect" name="dirpm" aria-label="Floating label select example">
+                  <option value="" selected>Choisir DIRPM</option>
+                  <option value="Antananarivo">Antananarivo</option>
+                  <option value="Mahajanga">Mahajanga</option>
+                  <option value="Toamasina">Toamasina</option>
+                  <option value="Antsiranana">Antsiranana</option>
+                  <option value="Toliara">Toliara</option>
+                  <option value="Fianarantsoa">Fianarantsoa</option>
+                </select>
+              </div>
+              <div class="col-sm-3">
+        
+                  <label class="form-label">Moyen de transport : </label>
+                <select multiple id="multipleSelect" name="moyen[]" 
+                placeholder="choisir transport"
+                data-search="false" data-silent-initial-value-set="true">
+                  <option value="Voiture (Paositra)">Voiture (Paositra)</option>
+                  <option value="Voiture (taxi-brousse)">Voiture (taxi-brousse)</option>
+                  <option value="Moto">Moto</option>
+                  <option value="Maritime">Maritime</option>
+                </select>
+              </div>
+              
+              <div class="col-sm-2"><label class="form-label">Code postal : </label><input type="text" class="form-control" name="codepostal" value=""></div>
+            </div>
+            <div class="row pt-4">
+        
+              <div class="col-sm-4">
+                <label class="form-label">Contact : </label>
+                <input type="text" class="form-control" name="contact" value="">
+              </div>
+        
+              <div class="col-sm-4">
+                <label class="form-label">E-mail : </label>
+                <input type="text" class="form-control" name="email" value="">
+              </div>
+        
+              <div class="col-sm-4">
+                <label class="form-label">Fréquence (départ) : </label>
+                <select class="form-select" name="freq">
+                  <option value="" selected>Choisir départ</option>
+                  <option value="0">Tous les jours</option>
+                  <option value="1">Lundi</option>
+                  <option value="2">Mardi</option>
+                  <option value="3">Mercredi</option>
+                  <option value="4">Jeudi</option>
+                  <option value="5">Vendredi</option>
+                </select>
+              </div>
+        
+            </div>
+        
+            <div class="row pt-4">
+              <div class="col-sm-5">
+                <div class="form-outline">
+                  <label class="form-label" for="textAreaExample">Description :</label>
+                  <textarea class="form-control" id="textAreaExample1" rows="5" name="description"></textarea>
+                </div>
+              </div>
+        
+              <div class="col-sm-7 pt-5">
+                  <button class="btn mt-5" type="submit" style="margin-right: 0 !important; background-color: #004387; color: whitesmoke; float: right;" >Appliquer</button> 
+              </div>
+        
+            </div>
+          
+         
+        </form>
+          </div>
+
+
+          </div>
+          <div class="modal-footer">
+              {{-- <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button> --}}
+          </div>
+          <!-- edit modal -->
+
+      </div>
+  </div>
+</div>
+@endforeach
+            <script src="js/virtual-select.min.js"></script>
+          <script>
+            VirtualSelect.init({ 
+          ele: '#multipleSelect' 
+                              });
+          </script>
+@endsection

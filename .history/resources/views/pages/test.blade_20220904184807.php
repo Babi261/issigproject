@@ -1,0 +1,35 @@
+@extends('layouts.base')
+
+@section('content')
+<table class="table">
+    <thead class="thead-dark">
+      <tr>
+        <th scope="col">Réference</th>
+        <th scope="col">Type</th>
+        <th scope="col">Expéditeur</th>
+        <th scope="col">Destinataire</th>
+        <th scope="col">Agence de dépot</th>
+        <th scope="col">Agence de déstination</th>
+        <th scope="col">Statut</th>
+        <th scope="col">Date de dépot</th>
+      </tr>
+    </thead>
+    <tbody>
+        @foreach ($envois as $envoi)
+      <tr>
+        <th scope="row">{{$envoi->reference}}</th>
+        <td>{{$envoi->courrier->type}}</td>
+        <td>{{$envoi->clientexp->nom}}</td>
+        <td>{{$envoi->clientdes->nom}}</td>
+        <td>{{$envoi->agencedep->lieu}}</td>
+        <td>{{$envoi->agencedes->lieu}}</td>
+        <td>{{$envoi->Statut}}</td>
+        <td>{{$envoi->created_at}}</td>
+      </tr>
+      @endforeach
+
+
+    </tbody>
+</table>
+</body>
+@endsection

@@ -1,0 +1,70 @@
+@extends('layouts.resp')
+
+@section('content')
+{{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script> --}}
+<link rel="stylesheet" href="datacss/datafilterstyle.css">
+<div class="table-wrapper">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-sm-6 pt-5"><h2>Liste des envois</h2></div>
+      <div class="col-sm-6">
+        <div class="btn-group pt-5" data-goggle="buttons">
+          <label class="btn btn-info active">
+            <input id="radio1" type="radio" name="status" value="all" checked="checked">all
+          </label>
+          <label class="btn btn-primary">
+            <input id="radio1" type="radio" name="status" value="attente">en attente
+          </label>
+          <label class="btn btn-success">
+            <input id="radio1" type="radio" name="status" value="envoye">envoyé
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <table class="table table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Réference</th>
+        <th>Type</th>
+        <th>Expéditeur</th>
+        <th>Destinataire</th>
+        <th>Agence de dépot</th>
+        <th>Agence de déstination</th>
+        <th>Agence de transit</th>
+        <th>Status</th>
+        <th>Date de dépot</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-status="attente">
+        <td>062022-2</td>
+        <td>colis</td>
+        <td>Randria</td>
+        <td>Ravao</td>
+        <td>Antananarivo</td>
+        <td>Mahajanga</td>
+        <td>Maevatanana</td>
+        <td><span class="label label-success">en attente</span></td>
+        <td>11/09/22</td>
+        <td><a href="#" class="btn btn-sm manage"> validé</a></td>
+      </tr>
+      <tr data-status="envoye">
+        <td>062022-2</td>
+        <td>colis</td>
+        <td>Randria</td>
+        <td>Ravao</td>
+        <td>Antananarivo</td>
+        <td>Mahajanga</td>
+        <td>Maevatanana</td>
+        <td><span class="label label-success">validé</span></td>
+        <td>11/09/22</td>
+        <td><a href="#" class="btn btn-sm manage">détail</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<script src="datajs/datafilter.js"></script>
+@endsection
